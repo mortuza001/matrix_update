@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InfoMatrix 3D Web Flasher</title>
+  <!-- Load ESP Web Tools Library (Version 10+) -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1e1e1e;
+      --text: #f3f4f6;
+      --muted: #a1a1aa;
+      --border: #343434;
+      --blue: #007bff;
+      --blue-hover: #0b66d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #3a3a3a;
+      background: #151515;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 18px;
+    }
+    select:focus {
+      border-color: rgba(0, 123, 255, 0.7);
+    }
+    .flash-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .flash-btn:hover {
+      background: var(--blue-hover);
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>InfoMatrix 3D Web Flasher</h1>
+    <p class="sub">Connect your ESP32-S3 via USB using Chrome or Edge, then select your model and firmware version.</p>
+
+    <label for="versionSelect">Model &amp; Firmware Version</label>
+    <select id="versionSelect" onchange="updateManifest()">
+      <!-- AUTO_INSERT_RELEASES -->
+      <optgroup label="Legacy / Previous Releases">
+        <option value="./manifest1264_X1184.json">InfoMatrix X12-128 v1.18.4</option>
+        <option value="./manifest964_X1141.json">InfoMatrix X9-64 v1.14.1</option>
+        <option value="./manifest1264_196.json">InfoMatrix M12-64 v1.9.6</option>
+        <option value="./manifest964_196.json">InfoMatrix M9-64 v1.9.6</option>
+        <option value="./manifest1264_190.json">InfoMatrix M12-64 v1.9.0</option>
+        <option value="./manifest964_190.json">InfoMatrix M9-64 v1.9.0</option>
+        <option value="./manifest1264_152.json">InfoMatrix M12-64 v1.5.2</option>
+        <option value="./manifest1264_141.json">InfoMatrix M12-64 v1.4.1</option>
+        <option value="./manifest964_141.json">InfoMatrix M9-64 v1.4.1</option>
+      </optgroup>
+    </select>
+
+    <esp-web-install-button id="flashButton">
+      <button slot="activate" class="flash-btn">Flash Selected Version</button>
+    </esp-web-install-button>
+
+    <div class="note">
+      Requires a Web Serial compatible browser (Google Chrome, Microsoft Edge, or Opera).
+      Flashing the full firmware package will erase saved Wi-Fi settings and custom configs.
+    </div>
+  </div>
+
+  <script>
+    function updateManifest() {
+      const select = document.getElementById('versionSelect');
+      const button = document.getElementById('flashButton');
+      if (select && button && select.value) {
+        button.setAttribute('manifest', select.value);
+      }
+    }
+
+    // Ensure the button starts synced with the first dropdown option
+    document.addEventListener('DOMContentLoaded', updateManifest);
+  </script>
+</body>
+</html>
