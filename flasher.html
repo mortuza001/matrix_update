@@ -99,17 +99,15 @@
     <label for="versionSelect">Model &amp; Firmware Version</label>
     <select id="versionSelect" onchange="updateManifest()">
       <!-- AUTO_INSERT_RELEASES -->
-      <optgroup label="Legacy / Previous Releases">
-        <option value="./manifest1264_X1184.json">InfoMatrix X12-128 v1.18.4</option>
-        <option value="./manifest964_X1141.json">InfoMatrix X9-64 v1.14.1</option>
-        <option value="./manifest1264_196.json">InfoMatrix M12-64 v1.9.6</option>
-        <option value="./manifest964_196.json">InfoMatrix M9-64 v1.9.6</option>
-        <option value="./manifest1264_190.json">InfoMatrix M12-64 v1.9.0</option>
-        <option value="./manifest964_190.json">InfoMatrix M9-64 v1.9.0</option>
-        <option value="./manifest1264_152.json">InfoMatrix M12-64 v1.5.2</option>
-        <option value="./manifest1264_141.json">InfoMatrix M12-64 v1.4.1</option>
-        <option value="./manifest964_141.json">InfoMatrix M9-64 v1.4.1</option>
+      <optgroup label="X Series — v3.7.6 (Latest)">
+        <option value="./firmware/v3.7.6/manifest_X9_64.json">InfoMatrix X9-64 v3.7.6</option>
+        <option value="./firmware/v3.7.6/manifest_XR9_64.json">InfoMatrix XR9-64 v3.7.6</option>
+        <option value="./firmware/v3.7.6/manifest_X12_128.json">InfoMatrix X12-128 v3.7.6</option>
+        <option value="./firmware/v3.7.6/manifest_XR12_128.json">InfoMatrix XR12-128 v3.7.6</option>
+        <option value="./firmware/v3.7.6/manifest_X12_128A.json">InfoMatrix X12-128A v3.7.6</option>
+        <option value="./firmware/v3.7.6/manifest_XR12_128A.json">InfoMatrix XR12-128A v3.7.6</option>
       </optgroup>
+
     </select>
 
     <esp-web-install-button id="flashButton">
@@ -131,7 +129,6 @@
       }
     }
 
-    // Ensure the button starts synced with the first dropdown option
     document.addEventListener('DOMContentLoaded', updateManifest);
   </script>
 </body>
